@@ -24,4 +24,17 @@ describe('Validação de Senha', () => {
     test('Senha sem caracteres especiais deve ser válida', () => {
         expect(validarSenha('Abc12345')).toBe(true);
     });
+
+    test('Senha com espaços deve ser inválida', () => {
+        expect(validarSenha('Abc 12345')).toBe(false);
+    });
+
+    test('Senha nula ou indefinida deve ser inválida', () => {
+        expect(validarSenha(null)).toBe(false);
+        expect(validarSenha(undefined)).toBe(false);
+    });
+
+    test('Senha com caracteres especiais deve ser válida', () => {
+        expect(validarSenha('Abc12345!')).toBe(true);
+    });
 });
