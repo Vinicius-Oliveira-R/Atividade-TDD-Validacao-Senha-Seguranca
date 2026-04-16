@@ -5,5 +5,11 @@ describe('Validação de Senha', () => {
     expect(validarSenha('Abc1')).toBe(false);
   });
 
+    test('Senha sem letras maiúsculas deve ser inválida', () => {   
+    expect(validarSenha('abc12345')).toBe(false);
+  });
 
+    test('Senha sem letras minúsculas deve ser inválida', () => {
+        expect(validarSenha('ABC12345')).toBe(false);
+    });
 });
