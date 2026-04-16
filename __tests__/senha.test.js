@@ -1,13 +1,13 @@
 const validarSenha = require('../src/senha');
 
 describe('Validação de Senha', () => {
-  test('Senha com menos de 8 caracteres deve ser inválida', () => {
-    expect(validarSenha('Abc1')).toBe(false);
-  });
+    test('Senha com menos de 8 caracteres deve ser inválida', () => {
+        expect(validarSenha('Abc1')).toBe(false);
+    });
 
     test('Senha sem letras maiúsculas deve ser inválida', () => {   
-    expect(validarSenha('abc12345')).toBe(false);
-  });
+        expect(validarSenha('abc12345')).toBe(false);
+    });
 
     test('Senha sem letras minúsculas deve ser inválida', () => {
         expect(validarSenha('ABC12345')).toBe(false);
@@ -37,4 +37,5 @@ describe('Validação de Senha', () => {
     test('Senha com caracteres especiais deve ser válida', () => {
         expect(validarSenha('Abc12345!')).toBe(true);
     });
+
 });
